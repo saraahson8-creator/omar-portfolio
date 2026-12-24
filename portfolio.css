@@ -1,20 +1,223 @@
-body{
-   background-color:#06B6D4 ;
-   color: #1c305d;
+
+html {
+    scroll-behavior: smooth; /* لجعل التنقل بين الروابط ناعماً */
 }
 
-.navbar{
-display: flex;
-    align-content: space-around;
-    flex-direction: row-reverse;
-    align-items: center;
-    justify-content: space-between;
-    background-color: #1c305d;
-    padding: 20px;
-     border-radius: 12px;
-     box-sizing:border-box;
+body {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-content: space-between;
+    gap: 30px;
+    background-color: #542b24;
+    color: #f3dfc0;
+    font-family: 'Lato', sans-serif;
 }
-a{
+
+.portfolio-frame {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* شريط التنقل (Nav) */
+nav {
+    display: flex;
+    flex-direction: row;
+    border-radius: 20px;
+    background-color: #8a4b32;
+    color: #fdf1e0;
+    align-content: center;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 30px;
+    padding: 8px 20px;
+    margin: 0 auto 20px auto;
+    max-width: 800px;
+    min-width: 500px;
+    box-shadow: 0 4px 12px rgba(59, 29, 23, 0.3);
+}
+
+#logo img {
+    border-radius: 50%;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+#logo img:hover {
+    transform: rotate(10deg) scale(1.1);
+    box-shadow: 0 0 12px rgba(243, 223, 192, 0.6);
+}
+
+nav .links {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* تأثيرات روابط القائمة */
+nav .links a {
     text-decoration: none;
-    color:#4e75ce;
+    color: #fdf1e0;
+    padding: 6px 12px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+nav .links a:hover {
+    background-color: #e8cdaa;
+    color: #3b1d17;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(59, 29, 23, 0.25);
+}
+
+/* الروابط العامة داخل الصفحة (مثل 👇) */
+a {
+    text-decoration: none;
+    color: #fdf1e0;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+article a:hover {
+    transform: translateY(4px) scale(1.2);
+}
+
+/* الأقسام الرئيسية (Sections) */
+section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-content: space-between;
+    gap: 20px;
+    border-radius: 20px;
+    background-color: #8a4b32;
+    color: #fdf1e0;
+    padding: 25px;
+    margin-bottom: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+section:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(35, 15, 11, 0.45);
+    background-color: #965237; /* تفتيح بسيط للون البني عند التمرير */
+}
+
+/* البطاقات الداخلية (Articles) */
+article {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-radius: 20px;
+    padding: 20px;
+    max-width: 100%;
+    background-color: #e8cdaa;
+    color: #3b1d17;
+    border: 2px solid transparent;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+article:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 10px 20px rgba(59, 29, 23, 0.35);
+    border-color: #fdf1e0; /* إطار كريمي ناعم يبرز البطاقة */
+}
+
+/* بطاقة نبذة عني (#about-me) */
+#about-me {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    border-radius: 20px;
+    max-width: 100%;
+    background-color: #e8cdaa;
+    color: #4a2214;
+    border: 2px solid transparent;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+#about-me:hover {
+    /* دمجت التحريك والتكبير في سطر واحد لكي لا يلغي أحدهما الآخر */
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(59, 29, 23, 0.35);
+    border-color: #fdf1e0;
+}
+
+/* قسم المهارات */
+#my-skills {
+    display: flex;
+    flex-direction: column;
+}
+
+#my-skills .my-skills-container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    width: 90%;
+}
+
+#my-skills article {
+    color: #4a2214;
+    width: 50%;
+    font-size: larger;
+}
+
+/* تأثيرات الصور داخل الأقسام والبطاقات */
+section img {
+    border-radius: 15px;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+section img:hover {
+    transform: scale(1.08) rotate(2deg);
+    box-shadow: 0 8px 16px rgba(59, 29, 23, 0.3);
+}
+
+/* قسم التواصل (Contact-me) */
+.Contact-me {
+    color: #fdf1e0;
+    background-color: #8a4b32;
+    border-radius: 20px;
+    max-width: 100%;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: box-shadow 0.3s ease;
+}
+
+.Contact-me:hover {
+    box-shadow: 0 10px 20px rgba(35, 15, 11, 0.4);
+}
+
+.ins, .pho, .wat, .git {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease, color 0.3s ease;
+}
+
+.ins:hover, .pho:hover, .wat:hover, .git:hover {
+    background-color: #e8cdaa;
+    color: #3b1d17;
+    transform: translateX(8px); /* انزلاق خفيف لليمين عند التمرير */
+}
+
+.Contact-me img {
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.ins:hover img, .pho:hover img, .wat:hover img, .git:hover img {
+    transform: scale(1.15);
 }
