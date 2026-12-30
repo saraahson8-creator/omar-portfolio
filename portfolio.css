@@ -14,10 +14,14 @@ body {
     background-color: #542b24;
     color: #f3dfc0;
     font-family: 'Lato', sans-serif;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
 .portfolio-frame {
     max-width: 1000px;
+    width: 100%;
     margin: 0 auto;
 }
 
@@ -36,13 +40,15 @@ nav {
     padding: 8px 20px;
     margin: 0 auto 20px auto;
     width: max-content;
+    max-width: 100%;
     min-width: 500px;
+    box-sizing: border-box;
     box-shadow: 0 4px 12px rgba(59, 29, 23, 0.3);
     transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
-nav:hover{
-        transform: translateY(-4px);
+nav:hover {
+    transform: translateY(-4px);
     box-shadow: 0 12px 24px rgba(35, 15, 11, 0.45);
     background-color: #965237; 
 }
@@ -69,9 +75,9 @@ nav .links {
 
 /* تأثيرات روابط القائمة */
 nav .links a {
-  white-space: nowrap; /* يجبر الكلمتين على البقاء في سطر واحد وعدم النزول أبداً */
-  flex-shrink: 0;      /* يمنع المتصفح من ضغط الرابط وتقليص مساحته */
-  line-height: normal; /* يضمن عدم تراكب السطور في حال وُجدت قيمة صفرية سابقة */
+    white-space: nowrap; /* يجبر الكلمتين على البقاء في سطر واحد وعدم النزول أبداً */
+    flex-shrink: 0;      /* يمنع المتصفح من ضغط الرابط وتقليص مساحته */
+    line-height: normal; /* يضمن عدم تراكب السطور في حال وُجدت قيمة صفرية سابقة */
     color: #fdf1e0;
     padding: 6px 12px;
     border-radius: 12px;
@@ -111,6 +117,7 @@ section {
     color: #fdf1e0;
     padding: 25px;
     margin-bottom: 25px;
+    box-sizing: border-box;
     transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
@@ -128,6 +135,7 @@ article {
     border-radius: 20px;
     padding: 20px;
     max-width: 100%;
+    box-sizing: border-box;
     background-color: #e8cdaa;
     color: #3b1d17;
     border: 2px solid transparent;
@@ -156,7 +164,6 @@ article:hover {
 }
 
 #about-me:hover {
-    /* دمجت التحريك والتكبير في سطر واحد لكي لا يلغي أحدهما الآخر */
     transform: translateY(-5px) scale(1.02);
     box-shadow: 0 12px 24px rgba(59, 29, 23, 0.35);
     border-color: #fdf1e0;
@@ -184,6 +191,8 @@ article:hover {
 /* تأثيرات الصور داخل الأقسام والبطاقات */
 section img {
     border-radius: 15px;
+    max-width: 100%;
+    height: auto;
     transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
@@ -198,6 +207,7 @@ section img:hover {
     background-color: #8a4b32;
     border-radius: 20px;
     max-width: 100%;
+    box-sizing: border-box;
     padding: 15px 20px;
     display: flex;
     flex-direction: column;
@@ -234,6 +244,78 @@ section img:hover {
     transform: scale(1.15);
 }
 
-.git a{
+.git a {
     text-decoration: none;
+    color: inherit; /* ليأخذ نفس اللون البني الداكن عند التمرير على صف GitHub */
+}
+
+/* =========================================
+   التصميم المتجاوب للهواتف والأجهزة اللوحية
+   ========================================= */
+
+@media (max-width: 850px) {
+    body {
+        padding: 12px;
+        gap: 20px;
+    }
+
+    /* فك قيود العرض الثابت للـ nav ليتناسب مع شاشة الهاتف */
+    nav {
+        flex-direction: column;
+        width: 100%;
+        min-width: unset; /* إلغاء 500px التي تسبب خروج القائمة عن الشاشة */
+        gap: 12px;
+        padding: 15px;
+    }
+
+    nav .links {
+        flex-wrap: wrap; /* السماح للروابط بالنزول لسطر جديد مرتب على الهاتف */
+        justify-content: center;
+        padding: 5px;
+        gap: 8px;
+        width: 100%;
+    }
+
+    nav .links a {
+        font-size: 14px;
+        padding: 6px 10px;
+    }
+
+    #my-skills .my-skills-container {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    #my-skills article {
+        width: 100%;
+    }
+
+    section {
+        padding: 18px 15px;
+    }
+
+    article, #about-me {
+        padding: 15px;
+    }
+
+   
+    article:hover, #about-me:hover {
+        transform: translateY(-4px) scale(1.01);
+    }
+
+    .ins:hover, .pho:hover, .wat:hover, .git:hover {
+        transform: translateX(4px);
+    }
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; }
+    h3 { font-size: 18px; }
+    p  { font-size: 15px; line-height: 1.6; }
+
+    .ins, .pho, .wat, .git {
+        font-size: 14px;
+        word-break: break-word;
+    }
 }
